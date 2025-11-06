@@ -1,0 +1,81 @@
+<div class="container">
+  <h1>Gestión de Alumnos</h1>
+  
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>NOMBRE</th>
+        <th>APELLIDO</th>
+        <th>CURSO</th>
+        <th colspan="2">ACCIONES</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let alumno of alumnos">
+        <td>{{ alumno.id }}</td>
+        <td>{{ alumno.Nombre }}</td>
+        <td>{{ alumno.Apellido }}</td>
+        <td>{{ alumno.Curso }}</td>
+        <td>
+          <button class="btn-view" (click)="verAlumno(alumno)">VER</button>
+        </td>
+        <td>
+          <button class="btn-delete" (click)="eliminarAlumno(alumno)">ELIMINAR</button>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td></td>
+        <td>
+          <input 
+            type="text" 
+            [(ngModel)]="nuevoAlumno.Nombre" 
+            placeholder="Nombre"
+          />
+        </td>
+        <td>
+          <input 
+            type="text" 
+            [(ngModel)]="nuevoAlumno.Apellido" 
+            placeholder="Apellido"
+          />
+        </td>
+        <td>
+          <input 
+            type="text" 
+            [(ngModel)]="nuevoAlumno.Curso" 
+            placeholder="Curso"
+          />
+        </td>
+        <td colspan="2">
+          <button class="btn-add" (click)="agregarAlumno()">AGREGAR</button>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="modal-overlay" *ngIf="mostrarModal" (click)="cerrarModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="cerrarModal()">×</button>
+      <h2>Editar Alumno</h2>
+      
+      <div class="form-group" *ngIf="alumnoEditando">
+        <label>ID</label>
+        <input type="text" [value]="alumnoEditando!.id" readonly />
+        
+        <label>Nombre</label>
+        <input type="text" [(ngModel)]="alumnoEditando!.Nombre" />
+        
+        <label>Apellido</label>
+        <input type="text" [(ngModel)]="alumnoEditando!.Apellido" />
+        
+        <label>Curso</label>
+        <input type="text" [(ngModel)]="alumnoEditando!.Curso" />
+        
+        <button class="btn-update" (click)="actualizarAlumno()">ACTUALIZAR</button>
+      </div>
+    </div>
+  </div>
+</div>
